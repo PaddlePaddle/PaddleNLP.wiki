@@ -8,6 +8,6 @@
 
 这里将记录使用PaddleNLP过程中的部分最佳实践，其中可以包括：数据预处理、模型加载、如何贡献新模型、如何进行多卡训练等内容。
 
-## Voice of Developer
+## [Voice of Developer](https://github.com/PaddlePaddle/PaddleNLP/wiki/Voice-of-Developer)
 
 无论是好的还是坏的声音，都可以来这里记录（吐槽），PaddleNLP社区也会根据这些声音来做对应工作上的调整，也非常大家一起来贡献自己的想法，如果有价值，将会被采纳。
