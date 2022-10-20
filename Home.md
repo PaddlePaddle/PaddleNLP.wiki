@@ -1,6 +1,6 @@
 欢迎来到PaddleNLP Wiki，这是社区共同维护的开放性文档，将记录社区中有价值的项目、最佳实践、社区声音等内容。欢迎大家共同来维护社区重要资源和开放声音。
 
-## Awesome Projects
+## [Awesome Projects](https://github.com/PaddlePaddle/PaddleNLP/wiki/Awesome-Projects)
 
 这里将记录社区贡献的优秀开源项目，让更多使用PaddleNLP的开发者知道，同时也欢迎开发者能够关注这些开源项目，并参与共建。
 
