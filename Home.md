@@ -4,7 +4,7 @@
 
 这里将记录社区贡献的优秀开源项目，让更多使用PaddleNLP的开发者知道，同时也欢迎开发者能够关注这些开源项目，并参与共建。
 
-## Best Practice
+## [Best Practice](https://github.com/PaddlePaddle/PaddleNLP/wiki/Best-Practice)
 
 这里将记录使用PaddleNLP过程中的部分最佳实践，其中可以包括：数据预处理、模型加载、如何贡献新模型、如何进行多卡训练等内容。
 
