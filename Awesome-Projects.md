@@ -10,7 +10,8 @@ https://github.com/AndPuQing/Papilot
 ### [AndPuQing/Papilot](https://github.com/AndPuQing/Papilot) 
 [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=AndPuQing&repo=Papilot)](https://github.com/AndPuQing/Papilot)
 
-AndPuQing/Papilot
+Papilot - an open-source GitHub Copilot server based PaddleNLP
+
 - author: AndPuQing [AndPuQing](https://github.com/AndPuQing)
 - links: [AndPuQing/Papilot](https://github.com/AndPuQing/Papilot)
 - installation: `git clone https://github.com/AndPuQing/Papilot & cd Papilot & python setup.py install`
