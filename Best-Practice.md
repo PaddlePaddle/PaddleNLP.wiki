@@ -4,7 +4,32 @@
 
 ## 最佳实践
 
-### 数据预处理
+### Tokenizer 基础使用
+
+* 文本处理
+
+```python
+from paddlenlp.transformers import AutoTokenizer
+tokenizer = AutoTokenizer.from_pretrained("ernie-3.0-nano-zh")
+result = tokenizer("您好，欢迎使用PaddleNLP", max_length=30, padding=True, return_token_type_id=True, return_tensors='pd')
+assert result['input_ids'].shape == [1, 13]
+
+result = tokenizer("您好，欢迎使用PaddleNLP", max_length=30, padding="max_length", return_token_type_id=True, return_tensors='pd')
+assert result['input_ids'].shape == [1, 30]
+```
+
+* 空格处理
+
+```python
+from paddlenlp.transformers import AutoTokenizer
+tokenizer = AutoTokenizer.from_pretrained("ernie-3.0-nano-zh")
+
+result = tokenizer("您 好", return_tensors='pd', add_special_tokens=False)
+assert result['input_ids'].shape == [1, 2]
+
+result = tokenizer.encode(list("您 好"), padding=True, split_into_words = False, return_tensors='pd', add_special_tokens=False)
+assert result['input_ids'].shape == [1, 3]
+```
 
 ### 检查模型权重加载问题
 
