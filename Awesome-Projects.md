@@ -4,6 +4,17 @@
 
 ## 项目列表
 
+https://github.com/AndPuQing/Papilot
+
+
+### [AndPuQing/Papilot](https://github.com/AndPuQing/Papilot) 
+[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=AndPuQing&repo=Papilot)](https://github.com/AndPuQing/Papilot)
+
+AndPuQing/Papilot
+- author: AndPuQing [AndPuQing](https://github.com/AndPuQing)
+- links: [AndPuQing/Papilot](https://github.com/AndPuQing/Papilot)
+- installation: `git clone https://github.com/AndPuQing/Papilot & cd Papilot & python setup.py install`
+
 ### [PaddlePaddle/PaddleNLP](https://github.com/PaddlePaddle/PaddleNLP) 
 [![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=PaddlePaddle&repo=PaddleNLP)](https://github.com/PaddlePaddle/PaddleNLP)
 
