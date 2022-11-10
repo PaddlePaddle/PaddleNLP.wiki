@@ -20,6 +20,24 @@ assert result['input_ids'].shape == [1, 30]
 
 * 空格处理
 
+在文本处理处理当中，【空格】的出现可能会让大家比价头痛，特别是做序列标注相关的任务。
+
+头痛的原因是在于，**空格**经过tokenizer之后会别删掉，从而导致原始文本中的字符少了一个，这会导致字符发生偏移。可是在paddlenlp tokenizer当中完全是可以解决这些情况。解决方案分为两种：
+
+1. 解决方案一
+
+保留原始文本中的空格：这个时候需要先: 1. 使用encode来进行编码；2. 将文本转化为list；3. 将split_into_words设置为False。
+
+这个时候即可实现在保留空格的情况下，将原始文本中的每一个字符转化为 token id.
+
+不过保留空格这个方法，其实在一定程度上会影响语义的编码，毕竟空格也算是一种噪声，甚至包含某些特殊的含义。不过，具体效果还是得根据数据集来。
+
+2. 解决方案二：
+
+使用`return_offsets_mapping`参数获取到token_id在原始文本中的位置信息，这个时候在做序列标注任务是可通过此信息来定位到原始文本中的相关信息。
+
+以上两种解决方案的简要实现代码如下所示：
+
 ```python
 from paddlenlp.transformers import AutoTokenizer
 tokenizer = AutoTokenizer.from_pretrained("ernie-3.0-nano-zh")
@@ -27,8 +45,15 @@ tokenizer = AutoTokenizer.from_pretrained("ernie-3.0-nano-zh")
 result = tokenizer("您 好", return_tensors='pd', add_special_tokens=False)
 assert result['input_ids'].shape == [1, 2]
 
+# 解决方案一
 result = tokenizer.encode(list("您 好"), padding=True, split_into_words = False, return_tensors='pd', add_special_tokens=False)
 assert result['input_ids'].shape == [1, 3]
+# {'input_ids': [892, 39979, 170], 'token_type_ids': [0, 0, 0]}
+
+# 解决方案二
+result = tokenizer.encode("您 好", add_special_tokens=False, return_offsets_mapping=True)
+assert result['input_ids'].shape == [1, 3]
+# {'input_ids': [892, 170], 'token_type_ids': [0, 0], 'offset_mapping': [(0, 1), (2, 3)]}
 ```
 
 ### 检查模型权重加载问题
