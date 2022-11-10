@@ -6,7 +6,7 @@
 
 ### Tokenizer 基础使用
 
-* 文本处理
+#### 文本处理
 
 ```python
 from paddlenlp.transformers import AutoTokenizer
@@ -18,7 +18,7 @@ result = tokenizer("您好，欢迎使用PaddleNLP", max_length=30, padding="max
 assert result['input_ids'].shape == [1, 30]
 ```
 
-* 空格处理
+#### 空格处理
 
 在文本处理处理当中，【空格】的出现可能会让大家比价头痛，特别是做序列标注相关的任务。
 
