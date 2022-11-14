@@ -56,6 +56,33 @@ assert result['input_ids'].shape == [1, 3]
 # {'input_ids': [892, 170], 'token_type_ids': [0, 0], 'offset_mapping': [(0, 1), (2, 3)]}
 ```
 
+### 自定义模型参数
+
+初始化预训练模型都是通过`from_pretrained`的方法完成，可是想要自定义模型部分参数时，可通过以下两种方式实现：
+
+* 通过`PretrainedConfig`实现
+
+此方法通过：先初始化BertConfig对象，然后修改其中的属性值，然后将BertConfig传递到`from_pretrained`函数当中进行初始化，代码如下所示：
+
+```python
+from paddlenlp.transformers import BertConfig, BertForSequenceClassification
+config: BertConfig = BertConfig.from_pretrained("bert-base-uncased")
+
+# 自定义模型参数
+config.classifier_dropout = 0.04
+model: BertForSequenceClassification = BertForSequenceClassification.from_pretrained("bert-base-uncased", config=config)
+assert model.dropout.p == 0.04
+```
+
+* 通过传递自定义参数实现
+
+此方法只需要在`from_pretrained`方法当中传入自定义的属性值，此时将会自动覆盖`BertConfig`对象的值，推荐使用此方法实现自定义模型参数，具体代码如下所示：
+
+```python
+model = BertForSequenceClassification.from_pretrained("bert-base-uncased", classifier_dropout=0.04)
+assert model.dropout.p == 0.04
+```
+
 ### 检查模型权重加载问题
 
 ```python
