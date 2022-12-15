@@ -103,3 +103,26 @@ assert len(unexpected_keys) == 2
 mismatched_keys = checker.get_mismatched_keys()
 assert len(mismatched_keys) == 0
 ```
+
+### 模型权重转化
+
+```python
+from transformers import BertModel, BertTokenizer
+
+input_dir = "./pretrained_models/pytorch"
+output_dir = "./pretrained_models/paddle"
+
+BertModel.from_pretrained("peterchou/simbert-chinese-base").save_pretrained(input_dir)
+BertTokenizer.from_pretrained("peterchou/simbert-chinese-base").save_pretrained(output_dir)
+
+from paddlenlp.transformers import BertConverter, BertModel, BertTokenizer
+
+converter = BertConverter()
+converter.convert(
+    input_dir=input_dir,
+    output_dir=output_dir
+)
+
+model = BertModel.from_pretrained(output_dir)
+tokenizer = BertTokenizer.from_pretrained(output_dir)
+```
